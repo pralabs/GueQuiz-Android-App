@@ -53,3 +53,23 @@ class CheatActivity : AppCompatActivity() {
             setAnswerShownResult(true)
         }
     }
+
+    // 6. This fires right before the phone rotates to pack our data into the "backpack"
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_WAS_CHEAT_SHOWN, isAnswerShown)
+    }
+
+    // 7. Helper function to send the cheating status back to MainActivity
+    private fun setAnswerShownResult(isAnswerShown: Boolean) {
+        val data = Intent().apply {
+            putExtra(EXTRA_ANSWER_SHOWN, isAnswerShown)
+        }
+        setResult(Activity.RESULT_OK, data)
+    }
+
+    // 8. The key used to safely store our variable in the saved bundle
+    companion object {
+        private const val KEY_WAS_CHEAT_SHOWN = "was_cheat_shown"
+    }
+}
